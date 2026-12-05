@@ -1,0 +1,83 @@
+<!-- 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Quantum Wrapped 2026</title>
+  <meta name="description" content="Your 2026 on-chain year in review, plus a quantum check for your address. Paste a wallet, get your recap.">
+  <meta property="og:url" content="https://quantum-wrapped.pages.dev/">
+  <meta property="og:title" content="Quantum Wrapped 2026">
+  <meta property="og:description" content="Your 2026 on-chain year in review, Ethereum, Base, Arbitrum, Optimism, Polygon and Robinhood Chain.">
+  <meta property="og:image" content="https://quantum-wrapped.pages.dev/img/banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="800">
+  <meta name="theme-color" content="#0b0614">
+  <meta name="color-scheme" content="dark">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quantum Wrapped 2026">
+  <meta name="twitter:description" content="Your 2026 on-chain year in review. Paste a wallet, get your recap.">
+  <meta name="twitter:image" content="https://quantum-wrapped.pages.dev/img/banner.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <!-- fetch the module graph in one round trip instead of html -> app.js -> its imports -->
+  <link rel="modulepreload" href="js/app.js?v=11">
+  <link rel="modulepreload" href="js/api.js?v=11">
+  <link rel="modulepreload" href="js/stats.js?v=9">
+  <link rel="modulepreload" href="js/card.js?v=5">
+  <link rel="preconnect" href="https://eth.blockscout.com" crossorigin>
+</head>
+<body>
+  <nav class="top" aria-label="Pages">
+    <a href="./" aria-current="page">Recap</a>
+    <a href="quantum.html" class="q">Quantum check <b>new</b></a>
+  </nav>
+  <div class="period" role="radiogroup" aria-label="Recap period">
+    <label><input type="radio" name="period" value="year" checked><span>2026</span></label>
+    <label><input type="radio" name="period" value="all"><span>Since day one</span></label>
+  </div>
+  <main id="app">
+    <section id="start" class="screen">
+      <p class="eyebrow">2026 on-chain recap</p>
+      <h1>Quantum<br><span class="grad">Wrapped</span></h1>
+      <form id="form" autocomplete="off">
+        <input id="addr" name="address" placeholder="0x… or name.eth" spellcheck="false" required>
+        <div class="chains" role="radiogroup" aria-label="Chain">
+          <label><input type="radio" name="chain" value="eth" checked><span>Ethereum</span></label>
+          <label><input type="radio" name="chain" value="base"><span>Base</span></label>
+          <label><input type="radio" name="chain" value="arbitrum"><span>Arbitrum</span></label>
+          <label><input type="radio" name="chain" value="optimism"><span>Optimism</span></label>
+          <label><input type="radio" name="chain" value="polygon"><span>Polygon</span></label>
+          <label><input type="radio" name="chain" value="robinhood"><span>Robinhood</span></label>
+        </div>
+        <button type="submit">Unwrap my year</button>
+      </form>
+      <p id="error" class="error" role="alert" hidden></p>
+      <p class="hint">Read-only. Nothing to connect, no keys. Data from public Blockscout explorers.</p>
+    </section>
+
+    <section id="loading" class="screen" hidden>
+      <p class="eyebrow" id="load-label">Loading…</p>
+      <div class="bar"><div id="bar-fill"></div></div>
+      <p class="hint">Paging through the explorer politely. Big wallets take a minute.</p>
+    </section>
+
+    <section id="story" hidden>
+      <div class="progress" id="dots"></div>
+      <p id="partial" class="banner" role="status" hidden>The explorer was busy or partly down, so this recap is based on partial data.</p>
+      <div id="slides"></div>
+      <button class="nav prev" id="prev" aria-label="Previous">‹</button>
+      <button class="nav next" id="next" aria-label="Next">›</button>
+    </section>
+  </main>
+
+  <footer>
+    Built by <a href="https://github.com/pedieth" target="_blank" rel="noopener">pedieth</a>
+    · <a href="https://x.com/Pedi_eth" target="_blank" rel="noopener">@Pedi_eth</a>
+    · <a href="quantum.html">Quantum check</a>
+    · data: <a href="https://www.blockscout.com/" target="_blank" rel="noopener">Blockscout</a>
+  </footer>
+
+  <script type="module" src="js/app.js?v=11"></script>
+</body>
+</html>
